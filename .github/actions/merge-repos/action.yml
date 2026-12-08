@@ -17,8 +17,18 @@ runs:
         cp -rp $GITHUB_WORKSPACE/ERCs/EIPS/. $GITHUB_WORKSPACE/EIPS
         cp -rp $GITHUB_WORKSPACE/ERCs/assets/. $GITHUB_WORKSPACE/assets
         cd $GITHUB_WORKSPACE/EIPS
-        find . -name "erc-*.md" -type f -exec sh -c 'echo mv "$1" "$(echo "$1" | sed s/erc/eip/)"' _ {} \; | sh
+        find . -name "erc-*.md" -type f -exec bash -c '
+          for path; do
+            name=${path##*/}
+            mv -- "$path" "${path%/*}/eip-${name#erc-}" || exit 1
+          done
+        ' _ {} +
         cd $GITHUB_WORKSPACE/assets
-        find . -depth -name "erc-*" -type d -exec sh -c 'echo mv "$1" "$(echo "$1" | sed s/erc/eip/)"' _ {} \; | sh
+        find . -depth -name "erc-*" -type d -exec bash -c '
+          for path; do
+            name=${path##*/}
+            mv -- "$path" "${path%/*}/eip-${name#erc-}" || exit 1
+          done
+        ' _ {} +
         cd $GITHUB_WORKSPACE
         rm -rf ERCs

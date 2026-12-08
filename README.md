@@ -85,3 +85,11 @@ eipw --config ./config/eipw.toml <INPUT FILE / DIRECTORY>
 2. Preview your local Jekyll site in your web browser at `http://localhost:4000`.
 
 More information on Jekyll and GitHub Pages [here](https://docs.github.com/en/enterprise/2.14/user/articles/setting-up-your-github-pages-site-locally-with-jekyll).
+
+### GitHub Pages on this fork
+
+The Pages workflow builds this fork's `master` branch on push or manual dispatch,
+imports the public Ethereum ERCs, and uses the project site's `/EIPs` base path.
+Select **GitHub Actions** as the Pages source to publish to
+<https://kenn2chill0917-star.github.io/EIPs/>. The official EIP citation URLs
+remain on `eips.ethereum.org`.
